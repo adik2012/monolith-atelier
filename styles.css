@@ -615,10 +615,9 @@ h4 {
 }
 
 .hero-passport {
-  position: absolute;
-  right: 18px;
-  bottom: 18px;
-  width: min(88%, 390px);
+  position: static;
+  width: 100%;
+  margin-top: 12px;
   padding: 16px 18px;
   border: var(--border-accent);
   border-radius: var(--radius-sm);
@@ -2060,9 +2059,6 @@ h4 {
   }
 
   .hero-passport {
-    right: 10px;
-    bottom: 10px;
-    width: min(92%, 390px);
     padding: 12px;
   }
 
@@ -2148,26 +2144,6 @@ h4 {
   .compare-handle-knob {
     width: 36px;
     height: 36px;
-  }
-}
-
-@media (max-width: 360px) {
-  .hero-visual {
-    display: grid;
-  }
-
-  .hero-image {
-    grid-area: 1 / 1;
-  }
-
-  .hero-passport {
-    position: relative;
-    right: auto;
-    bottom: auto;
-    grid-area: 1 / 1;
-    align-self: end;
-    width: auto;
-    margin: -20px 10px 0;
   }
 }
 

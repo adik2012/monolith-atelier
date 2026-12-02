@@ -1078,6 +1078,7 @@ if (typeof document !== "undefined") {
     function validateEstimateForm() {
       let firstInvalidField = null;
       const trimmedName = nameInput.value.trim();
+      const nameLength = Array.from(trimmedName).length;
       const phoneDigits = phoneInput.value.replace(/\D/g, "");
 
       setFieldError(nameError, "");
@@ -1085,7 +1086,7 @@ if (typeof document !== "undefined") {
       setFieldError(consentError, "");
       setFormStatus("");
 
-      if (trimmedName.length < 2 || trimmedName.length > 60 || /[\u0000-\u001f\u007f]/.test(trimmedName)) {
+      if (nameLength < 2 || nameLength > 60 || /[\u0000-\u001f\u007f]/.test(trimmedName)) {
         setFieldError(nameError, "Укажите имя длиной от 2 до 60 символов.");
         firstInvalidField = nameInput;
       }
@@ -1095,7 +1096,7 @@ if (typeof document !== "undefined") {
         firstInvalidField = firstInvalidField || phoneInput;
       }
 
-      if (commentInput.value.length > 200) {
+      if (Array.from(commentInput.value.trim()).length > 200) {
         setFormStatus("Комментарий не должен превышать 200 символов.");
         firstInvalidField = firstInvalidField || commentInput;
       }
@@ -1117,6 +1118,13 @@ if (typeof document !== "undefined") {
         return false;
       }
 
+      const params = getCurrentParams();
+      const estimate = calculateEstimate(params);
+      if (params.gift === "GIFT_SINK" && estimate.total_price < 350000) {
+        setFormStatus("Подарок «Глубокая кварцевая мойка» доступен при заказе от 350 000 ₽.");
+        return false;
+      }
+
       if (firstInvalidField) {
         firstInvalidField.focus();
         return false;
@@ -1125,8 +1133,11 @@ if (typeof document !== "undefined") {
       return true;
     }
 
-    function updateEstimateModal(serverResponse, params, actionType) {
+    function updateEstimateModal(serverResponse, params, actionType, localDemo = false) {
       const estimate = serverResponse.estimate;
+      const validSpecNumber = localDemo
+        ? serverResponse.spec_number === "MNL-2026-DEMO"
+        : typeof serverResponse.spec_number === "string" && /^MNL-\d{4}-\d{4}$/.test(serverResponse.spec_number);
       const requiredNumbers = [
         "corpus_cost",
         "top_cost",
@@ -1140,8 +1151,9 @@ if (typeof document !== "undefined") {
 
       if (serverResponse.ok !== true
         || !["demo", "production"].includes(serverResponse.mode)
-        || typeof serverResponse.spec_number !== "string"
-        || !/^MNL-\d{4}-\d{4}$/.test(serverResponse.spec_number)
+        || (localDemo && serverResponse.mode !== "demo")
+        || (!localDemo && serverResponse.mode !== CONFIG.orderMode)
+        || !validSpecNumber
         || estimate === null
         || typeof estimate !== "object"
         || requiredNumbers.some((key) => !Number.isSafeInteger(estimate[key]) || estimate[key] < 0)) {
@@ -1207,10 +1219,28 @@ if (typeof document !== "undefined") {
         return;
       }
 
-      if (CONFIG.orderMode !== "live" || window.location.protocol !== "https:") {
-        setFormStatus(CONFIG.orderMode === "demo"
-          ? "Демо-режим: заявка не отправлена, данные не сохранены."
-          : "Без защищенного соединения отправка заявки недоступна.");
+      const isStaticDemoHost = window.location.protocol === "file:"
+        || window.location.hostname.toLowerCase().endsWith(".github.io");
+
+      if (CONFIG.orderMode === "demo" && isStaticDemoHost) {
+        const params = getCurrentParams();
+        const estimate = calculateEstimate(params);
+        updateEstimateModal({
+          ok: true,
+          mode: "demo",
+          spec_number: "MNL-2026-DEMO",
+          estimate
+        }, params, getCheckedValue("action_type"), true);
+        return;
+      }
+
+      if (CONFIG.orderMode !== "production") {
+        setFormStatus("Демо-режим: заявка не отправлена, данные не сохранены.");
+        return;
+      }
+
+      if (window.location.protocol !== "https:") {
+        setFormStatus("Без защищенного соединения отправка заявки недоступна.");
         return;
       }
 
