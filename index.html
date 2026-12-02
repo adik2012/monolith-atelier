@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="description" content="Производство мебели с точностью присадки ЧПУ 0.1 мм напрямую с фабрики, без салонной наценки 40%. Влагостойкая лазерная кромка PUR (0% разбухания от пара и кипятка), монтаж в потолок без зазоров по лазерному 3D-нивелиру, фиксированная смета и твердый срок 28 рабочих дней в договоре — с выплатой пени 0.5% за каждый день просрочки.">
+  <title>МОНОЛИТ — инженерное ателье кухонь в потолок и корпусной мебели | Москва</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header" id="top">
+    <div class="container site-header__inner">
+      <a class="brand-link" href="#top" aria-label="МОНОЛИТ // АТЕЛЬЕ 0.1 ММ">
+        <span class="brand-name">МОНОЛИТ</span>
+        <span class="brand-signature mono">// АТЕЛЬЕ 0.1 ММ</span>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#projects">Реализованные проекты</a>
+        <a href="#quality">Рентген качества</a>
+        <a href="#compare">3D vs Реальность</a>
+        <a href="#calculator">Калькулятор сметы</a>
+        <a href="#process">Замер и Договор</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <div class="site-header__actions">
+        <a href="#calculator" class="estimate-badge mono" id="estimate-badge" aria-live="polite">Смета: <span id="header-estimate-value">686 600 ₽</span></a>
+        <a href="#calculator" class="btn btn-primary header-cta">Рассчитать смету</a>
+        <button type="button" class="burger-btn" id="burger-btn" aria-expanded="false" aria-controls="mobile-nav" aria-label="Открыть меню">
+          <span class="burger-btn__icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav is-hidden" id="mobile-nav" aria-label="Мобильная навигация" aria-hidden="true">
+      <a href="#projects">Реализованные проекты</a>
+      <a href="#quality">Рентген качества</a>
+      <a href="#compare">3D vs Реальность</a>
+      <a href="#calculator">Калькулятор сметы</a>
+      <a href="#process">Замер и Договор</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+  </header>
+  <main id="main-content">
+    <section class="hero-section" id="hero" aria-label="Главный экран">
+      <div class="container hero-layout">
+        <div class="hero-content">
+          <p class="hero-eyebrow mono">СОБСТВЕННЫЙ ЦЕХ 1 400 М² · МОСКВА · ПРЯМО С ФАБРИКИ</p>
+          <h1>Кухня в потолок с допуском ЧПУ 0.1 мм — и сметой, которая не изменится ни на рубль</h1>
+          <p class="hero-lead">"МОНОЛИТ" — инженерное ателье кухонь и корпусной мебели полного цикла. Мы проектируем в CAD, присаживаем на ЧПУ с точностью 0.1 мм и монтируем в потолок без зазоров по лазерному 3D-нивелиру. Смета и срок фиксируются в договоре: 28 рабочих дней — с пеней 0.5% за каждый день просрочки. Без салонной наценки 40% — вы платите фабрике, а не посреднику.</p>
+          <dl class="hero-facts">
+            <div class="hero-fact">
+              <dt class="mono">0.1 мм</dt>
+              <dd>допуск присадки и кромления на ЧПУ-центре: зазоры фасадов и совпадение чертежа с реальностью</dd>
+            </div>
+            <div class="hero-fact">
+              <dt class="mono">100% PUR</dt>
+              <dd>влагостойкий лазерный шов Kleiberit: 0% разбухания торцов от пара и кипятка</dd>
+            </div>
+            <div class="hero-fact">
+              <dt class="mono">28 дней</dt>
+              <dd>твердый срок производства в договоре; пени 0.5% за каждый день просрочки</dd>
+            </div>
+            <div class="hero-fact">
+              <dt class="mono">5 лет</dt>
+              <dd>гарантия на корпус, фасады и фурнитуру — с выездом инженера</dd>
+            </div>
+          </dl>
+          <div class="hero-actions">
+            <a href="#calculator" class="btn btn-primary">Рассчитать инженерную смету онлайн</a>
+            <a href="#calculator" class="btn btn-secondary" data-select-action="ACT_ENGINEER">Вызвать инженера с 80 образцами</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img class="hero-image" src="images/hero-monolith-kitchen.jpg" alt="Флагманская кухня МОНОЛИТ М-01 Базальт и Американский орех в потолок 2900 мм" width="1600" height="1067" fetchpriority="high">
+          <aside class="hero-passport" aria-label="Паспорт флагманского проекта">
+            <p class="hero-passport__details">ПРОЕКТ М-01 · "Базальт &amp; Американский орех" · Остров 2400×1100 мм · Высота 2900 мм · Fenix NTM + шпон ореха · Кварцевый агломерат · Blum Legrabox · 4.0 п.м.</p>
+            <p class="hero-passport__price mono">686 600 ₽ · 28 раб. дней</p>
+            <a href="#project-card-M-01" class="hero-passport-link">Открыть анатомию цены →</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section class="projects-section" id="projects" aria-label="Реализованные проекты и анатомия цены">
+      <div class="container">
+        <header class="section-heading">
+          <p class="section-kicker mono">РЕАЛИЗОВАННЫЕ ПРОЕКТЫ · АНАТОМИЯ ЦЕНЫ</p>
+          <h2>Каталог реальных проектов с «Анатомией цены»</h2>
+          <p class="section-intro">Шесть реализованных проектов — от прямой кухни для умной квартиры до П-образной в потолок. Мы не верим в "цену от …" без чертежа, поэтому под каждым проектом — открытая анатомия цены: четыре строки, каждая из которых считается формулой, как в смете договора. Нажмите "Загрузить проект в калькулятор под свои размеры" — и увидите ту же цифру в живом расчете под свою геометрию.</p>
+        </header>
+        <div class="projects-filters" role="toolbar" aria-label="Фильтр проектов по планировке">
+          <button type="button" class="filter-chip is-active" data-filter="all" aria-pressed="true">Все</button>
+          <button type="button" class="filter-chip" data-filter="L_STRAIGHT" aria-pressed="false">Прямая</button>
+          <button type="button" class="filter-chip" data-filter="L_CORNER" aria-pressed="false">Угловая</button>
+          <button type="button" class="filter-chip" data-filter="L_USHAPE" aria-pressed="false">П-образная</button>
+          <button type="button" class="filter-chip" data-filter="L_ISLAND" aria-pressed="false">С островом</button>
+          <button type="button" class="filter-chip" data-filter="L_WARDROBE" aria-pressed="false">Шкафы и гардеробные</button>
+        </div>
+        <div class="projects-grid">
+          <article class="project-card is-active" id="project-card-M-01" data-project="M-01" data-category="L_ISLAND">
+            <div class="project-card__image-wrap">
+              <img src="images/project-m01-island.jpg" alt="Кухня с островом «Базальт &amp; Американский орех», остров 2400×1100 мм" width="1200" height="800" loading="lazy">
+              <span class="project-badge">Кухня с островом</span>
+              <span class="project-code mono">М-01</span>
+            </div>
+            <div class="project-card__body">
+              <h3>М-01 · «Базальт &amp; Американский орех»</h3>
+              <p class="project-description">Флагман ателье: остров-монолит из кварца и фасады Fenix NTM до самого потолка. Витрины с рифленым стеклом и подсветкой 3000K превращают кухню в вечерний лаунж — хозяева признаются, что готовят теперь при включенных витринах, а не люстре.</p>
+              <p class="project-dimensions mono">4000 мм по стенам · 4.0 п.м. · Высота 2900 мм · Остров 2400×1100 мм</p>
+              <ul class="project-materials">
+                <li><span>Фасады</span>Fenix NTM + шпон американского ореха</li>
+                <li><span>Столешница</span>Кварцевый агломерат</li>
+                <li><span>Фурнитура</span>Blum Legrabox</li>
+                <li><span>Опции</span>LED + витрины</li>
+              </ul>
+              <p class="project-lead-time">Срок: <span class="mono">28 раб. дней</span></p>
+              <div class="price-anatomy">
+                <h4>Анатомия цены по формуле фабрики</h4>
+                <dl class="price-lines">
+                  <div><dt>Корпус и фасады</dt><dd class="mono">416 600 ₽</dd></div>
+                  <div><dt>Столешница</dt><dd class="mono">136 000 ₽</dd></div>
+                  <div><dt>Фурнитура</dt><dd class="mono">88 000 ₽</dd></div>
+                  <div><dt>Опции</dt><dd class="mono">46 000 ₽</dd></div>
+                  <div class="price-total"><dt>Итого</dt><dd class="mono">686 600 ₽</dd></div>
+                </dl>
+              </div>
+              <button type="button" class="btn btn-primary project-load-btn" data-load-project="M-01">Загрузить проект в калькулятор под свои размеры</button>
+            </div>
+          </article>
+          <article class="project-card" id="project-card-M-02" data-project="M-02" data-category="L_CORNER">
+            <div class="project-card__image-wrap">
+              <img src="images/project-m02-corner.jpg" alt="Угловая кухня в потолок «Кашемир &amp; Темный кварц» с еврозапилом угла" width="1200" height="800" loading="lazy">
+              <span class="project-badge">Угловая кухня</span>
+              <span class="project-code mono">М-02</span>
+            </div>
+            <div class="project-card__body">
+              <h3>М-02 · «Кашемир &amp; Темный кварц»</h3>
+              <p class="project-description">Г-образная геометрия с еврозапилом углового модуля: столешница из акрилового камня клеится бесшовно, эмаль в 7 слоев полируется вручную — фасады не дают бликов и выглядят одинаково при любом свете.</p>
+              <p class="project-dimensions mono">2200 + 1300 мм по стенам · 3.5 п.м. · Высота 2870 мм</p>
+              <ul class="project-materials">
+                <li><span>Фасады</span>7-слойная матовая эмаль</li>
+                <li><span>Столешница</span>Акриловый камень без швов</li>
+                <li><span>Фурнитура</span>Blum</li>
+                <li><span>Опции</span>LED + узел мойки</li>
+              </ul>
+              <p class="project-lead-time">Срок: <span class="mono">24 раб. дней</span></p>
+              <div class="price-anatomy">
+                <h4>Анатомия цены по формуле фабрики</h4>
+                <dl class="price-lines">
+                  <div><dt>Корпус и фасады</dt><dd class="mono">270 200 ₽</dd></div>
+                  <div><dt>Столешница</dt><dd class="mono">84 000 ₽</dd></div>
+                  <div><dt>Фурнитура</dt><dd class="mono">77 000 ₽</dd></div>
+                  <div><dt>Опции</dt><dd class="mono">32 000 ₽</dd></div>
+                  <div class="price-total"><dt>Итого</dt><dd class="mono">463 200 ₽</dd></div>
+                </dl>
+              </div>
+              <button type="button" class="btn btn-primary project-load-btn" data-load-project="M-02">Загрузить проект в калькулятор под свои размеры</button>
+            </div>
+          </article>
+          <article class="project-card" id="project-card-M-03" data-project="M-03" data-category="L_STRAIGHT">
+            <div class="project-card__image-wrap">
+              <img src="images/project-m03-straight.jpg" alt="Прямая кухня «Графит Софт &amp; Дуб Табак» с фасадами Soft-Touch" width="1200" height="800" loading="lazy">
+              <span class="project-badge">Прямая кухня</span>
+              <span class="project-code mono">М-03</span>
+            </div>
+            <div class="project-card__body">
+              <h3>М-03 · «Графит Софт &amp; Дуб Табак»</h3>
+              <p class="project-description">Прямая кухня для умной квартиры: тактильный Soft-Touch, влагостойкий HPL-компакт и честная цена без "опций, без которых нельзя". Базовый набор инженерного стандарта — та же PUR-кромка и тот же допуск ЧПУ 0.1 мм.</p>
+              <p class="project-dimensions mono">3000 мм по стене · 3.0 п.м. · Высота 2760 мм</p>
+              <ul class="project-materials">
+                <li><span>Фасады</span>Soft-Touch с PUR-кромкой</li>
+                <li><span>Столешница</span>Влагостойкий HPL-компакт</li>
+                <li><span>Фурнитура</span>«Инженерный Комфорт»</li>
+                <li><span>Опции</span>LED</li>
+              </ul>
+              <p class="project-lead-time">Срок: <span class="mono">20 раб. дней</span></p>
+              <div class="price-anatomy">
+                <h4>Анатомия цены по формуле фабрики</h4>
+                <dl class="price-lines">
+                  <div><dt>Корпус и фасады</dt><dd class="mono">161 000 ₽</dd></div>
+                  <div><dt>Столешница</dt><dd class="mono">42 000 ₽</dd></div>
+                  <div><dt>Фурнитура</dt><dd class="mono">33 000 ₽</dd></div>
+                  <div><dt>Опции</dt><dd class="mono">18 000 ₽</dd></div>
+                  <div class="price-total"><dt>Итого</dt><dd class="mono">254 000 ₽</dd></div>
+                </dl>
+              </div>
+              <button type="button" class="btn btn-primary project-load-btn" data-load-project="M-03">Загрузить проект в калькулятор под свои размеры</button>
+            </div>
+          </article>
+          <article class="project-card" id="project-card-M-04" data-project="M-04" data-category="L_USHAPE">
+            <div class="project-card__image-wrap">
+              <img src="images/project-m04-ushape.jpg" alt="П-образная кухня-гостиная «Терракота &amp; Сланец» с тремя рабочими зонами" width="1200" height="800" loading="lazy">
+              <span class="project-badge">П-образная кухня</span>
+              <span class="project-code mono">М-04</span>
+            </div>
+            <div class="project-card__body">
+              <h3>М-04 · «Терракота &amp; Сланец»</h3>
+              <p class="project-description">П-образная кухня-гостиная 4.5 метра: три рабочие зоны без пересечений маршрутов, кварц по всему периметру, витрины Stopsol и врезная мойка с гигиеническим поддоном. Самый сложный проект каталога — и самый показательный по контролю зазоров.</p>
+              <p class="project-dimensions mono">1800 + 1400 + 1300 мм по стенам · 4.5 п.м. · Высота 2930 мм</p>
+              <ul class="project-materials">
+                <li><span>Фасады</span>Fenix NTM + шпон американского ореха</li>
+                <li><span>Столешница</span>Кварц по всему периметру</li>
+                <li><span>Фурнитура</span>Blum</li>
+                <li><span>Опции</span>LED + витрины Stopsol + узел мойки</li>
+              </ul>
+              <p class="project-lead-time">Срок: <span class="mono">26 раб. дней</span></p>
+              <div class="price-anatomy">
+                <h4>Анатомия цены по формуле фабрики</h4>
+                <dl class="price-lines">
+                  <div><dt>Корпус и фасады</dt><dd class="mono">440 100 ₽</dd></div>
+                  <div><dt>Столешница</dt><dd class="mono">153 000 ₽</dd></div>
+                  <div><dt>Фурнитура</dt><dd class="mono">99 000 ₽</dd></div>
+                  <div><dt>Опции</dt><dd class="mono">60 000 ₽</dd></div>
+                  <div class="price-total"><dt>Итого</dt><dd class="mono">752 100 ₽</dd></div>
+                </dl>
+              </div>
+              <button type="button" class="btn btn-primary project-load-btn" data-load-project="M-04">Загрузить проект в калькулятор под свои размеры</button>
+            </div>
+          </article>
+          <article class="project-card" id="project-card-M-05" data-project="M-05" data-category="L_WARDROBE">
+            <div class="project-card__image-wrap">
+              <img src="images/project-m05-wardrobe.jpg" alt="Гардеробная система «Монолит Glass» в потолок с дымчатыми витринами" width="1200" height="800" loading="lazy">
+              <span class="project-badge">Гардеробная</span>
+              <span class="project-code mono">М-05</span>
+            </div>
+            <div class="project-card__body">
+              <h3>М-05 · «Монолит Glass»</h3>
+              <p class="project-description">Гардеробная в потолок с дымчатыми витринами: шпон американского ореха, анодированный профиль и подсветка, которая включается взмахом руки. Хранение на 35% больше за счет антресольного яруса до потолка.</p>
+              <p class="project-dimensions mono">3500 мм по стене · 3.5 п.м. · Высота 2850 мм</p>
+              <ul class="project-materials">
+                <li><span>Фасады</span>Шпон американского ореха</li>
+                <li><span>Столешница</span>Без столешницы (T_NONE)</li>
+                <li><span>Фурнитура</span>Blum</li>
+                <li><span>Опции</span>LED + дымчатые витрины</li>
+              </ul>
+              <p class="project-lead-time">Срок: <span class="mono">18 раб. дней</span></p>
+              <div class="price-anatomy">
+                <h4>Анатомия цены по формуле фабрики</h4>
+                <dl class="price-lines">
+                  <div><dt>Корпус и фасады</dt><dd class="mono">290 400 ₽</dd></div>
+                  <div><dt>Столешница</dt><dd class="mono">0 ₽</dd></div>
+                  <div><dt>Фурнитура</dt><dd class="mono">77 000 ₽</dd></div>
+                  <div><dt>Опции</dt><dd class="mono">46 000 ₽</dd></div>
+                  <div class="price-total"><dt>Итого</dt><dd class="mono">413 400 ₽</dd></div>
+                </dl>
+              </div>
+              <button type="button" class="btn btn-primary project-load-btn" data-load-project="M-05">Загрузить проект в калькулятор под свои размеры</button>
+            </div>
+          </article>
+          <article class="project-card" id="project-card-M-06" data-project="M-06" data-category="L_WARDROBE">
+            <div class="project-card__image-wrap">
+              <img src="images/project-m06-cabinet.jpg" alt="Встроенный шкаф-стеллаж «Орех &amp; Черный мат» в спальне" width="1200" height="800" loading="lazy">
+              <span class="project-badge">Встроенный шкаф</span>
+              <span class="project-code mono">М-06</span>
+            </div>
+            <div class="project-card__body">
+              <h3>М-06 · «Орех &amp; Черный мат»</h3>
+              <p class="project-description">Встроенный шкаф-стеллаж 2.5 метра в спальню: Soft-Touch фасады, скрытые доводчики, подсветка полок. Стартовый модуль инженерного стандарта — чтобы жить с ним в квартире, а не только на рендере.</p>
+              <p class="project-dimensions mono">2500 мм по стене · 2.5 п.м. · Высота 2740 мм</p>
+              <ul class="project-materials">
+                <li><span>Фасады</span>Soft-Touch</li>
+                <li><span>Столешница</span>Без столешницы (T_NONE)</li>
+                <li><span>Фурнитура</span>Скрытые доводчики</li>
+                <li><span>Опции</span>Подсветка полок</li>
+              </ul>
+              <p class="project-lead-time">Срок: <span class="mono">18 раб. дней</span></p>
+              <div class="price-anatomy">
+                <h4>Анатомия цены по формуле фабрики</h4>
+                <dl class="price-lines">
+                  <div><dt>Корпус и фасады</dt><dd class="mono">134 200 ₽</dd></div>
+                  <div><dt>Столешница</dt><dd class="mono">0 ₽</dd></div>
+                  <div><dt>Фурнитура</dt><dd class="mono">27 500 ₽</dd></div>
+                  <div><dt>Опции</dt><dd class="mono">18 000 ₽</dd></div>
+                  <div class="price-total"><dt>Итого</dt><dd class="mono">179 700 ₽</dd></div>
+                </dl>
+              </div>
+              <button type="button" class="btn btn-primary project-load-btn" data-load-project="M-06">Загрузить проект в калькулятор под свои размеры</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+    <section class="quality-section" id="quality" aria-label="Рентген качества: 4 технологических узла">
+      <div class="container">
+        <header class="section-heading quality-heading">
+          <p class="section-kicker mono">ИНЖЕНЕРНЫЙ СТАНДАРТ · 4 УЗЛА КОНТРОЛЯ</p>
+          <h2>Рентген качества: 4 технологических узла под микроскопом</h2>
+        </header>
+        <div class="quality-intro-grid">
+          <p class="section-intro">90% мебельных цехов экономят не на фасадах — их видно, а на узлах, которые не видно до первого кипятка. Ниже четыре узла, отличающие инженерный стандарт от "мебели на год". Слева — как делаем мы и почему это стоит закладывать в смету, справа — как экономит салонный посредник. Проверить нас на приемке можно щупом, лазерным нивелиром и чайником: мы сами предлагаем эти проверки.</p>
+          <figure class="quality-macro-card">
+            <img src="images/node-pur-edge-macro.jpg" alt="Макро-съемка бесшовного торца фасада МОНОЛИТ с лазерной PUR-кромкой 0.1 мм и каплями воды" width="1600" height="1067" loading="lazy">
+            <figcaption class="mono">ЛАБОРАТОРНЫЙ ТЕСТ ОТК · ШОВ PUR KLEIBERIT 0.1 ММ · ПАР И КИПЯТОК ДО +120°C · 0% РАЗБУХАНИЯ</figcaption>
+          </figure>
+        </div>
+        <div class="quality-tabs" role="tablist" aria-label="Технологические узлы контроля качества">
+          <button type="button" class="quality-tab is-active" id="tab-Q1-EDGE" role="tab" aria-selected="true" aria-controls="panel-Q1-EDGE" tabindex="0" data-quality-tab="Q1-EDGE">Узел 01 — Влагозащита торцов</button>
+          <button type="button" class="quality-tab" id="tab-Q2-CORPUS" role="tab" aria-selected="false" aria-controls="panel-Q2-CORPUS" tabindex="-1" data-quality-tab="Q2-CORPUS">Узел 02 — Жесткость геометрии корпуса</button>
+          <button type="button" class="quality-tab" id="tab-Q3-HW" role="tab" aria-selected="false" aria-controls="panel-Q3-HW" tabindex="-1" data-quality-tab="Q3-HW">Узел 03 — Ресурс механизмов</button>
+          <button type="button" class="quality-tab" id="tab-Q4-MOUNT" role="tab" aria-selected="false" aria-controls="panel-Q4-MOUNT" tabindex="-1" data-quality-tab="Q4-MOUNT">Узел 04 — Примыкание к потолку и стенам</button>
+        </div>
+        <div class="quality-panels">
+          <div class="quality-panel is-active" id="panel-Q1-EDGE" role="tabpanel" aria-labelledby="tab-Q1-EDGE" tabindex="0">
+            <h3>Узел 01 — Влагозащита торцов</h3>
+            <p class="quality-panel__copy">Торец фасада — единственное место, куда влага входит в саму плиту: МДФ набухает, кромка отходит "лесенкой", и фасад уже не лечится. Мы кромим фасады лазерной полиуретановой кромкой PUR Kleiberit: полимер расплавляется лазером и проникает в микропоры плиты, поэтому шов получается толщиной 0.1 мм — в 3–5 раз тоньше обычного клеевого слоя EVA, без видимой полосы и кармана для грязи. PUR-шов держит кипяток и пар до +120°C без расслоения — каждую партию мы проверяем тестом на кипячение. Клей-расплав EVA, которым кромят 90% цехов, размягчается над духовкой и посудомойкой, впитывает влагу и через год дает разбухание торца: сначала потемнение у мойки, потом отслоение полосы. Салон в этом случае предложит "переклеить за отдельную плату".</p>
+            <div class="table-responsive" tabindex="0" aria-label="Таблица сравнения по влагозащите торцов">
+              <table class="quality-table">
+                <thead><tr><th scope="col">Параметр</th><th scope="col">Инженерный стандарт МОНОЛИТ</th><th scope="col">Эконом-цех / Салонный посредник</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Технология кромления</th><td>Лазерная полиуретановая кромка PUR Kleiberit, шов 0.1 мм</td><td>Клей-расплав EVA, видимая полоса 0.3–0.5 мм</td></tr>
+                  <tr><th scope="row">Влагостойкость</th><td>Кипяток и пар до +120°C, разбухание торца 0%</td><td>Разбухание торца через 8–14 месяцев у мойки</td></tr>
+                  <tr><th scope="row">Фасады над духовкой и ПММ</th><td>Допускаются без ограничений</td><td>«Рекомендуем избегать пара» — то есть потечет</td></tr>
+                  <tr><th scope="row">Контроль качества</th><td>Тест на кипячение каждой партии кромки</td><td>Не контролируется</td></tr>
+                  <tr><th scope="row">Через год</th><td>Монолитный торец без обслуживания</td><td>Переклейка кромки за отдельную плату</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="quality-panel is-hidden" id="panel-Q2-CORPUS" role="tabpanel" aria-labelledby="tab-Q2-CORPUS" tabindex="0" hidden>
+            <h3>Узел 02 — Жесткость геометрии корпуса</h3>
+            <p class="quality-panel__copy">Корпус — это скелет: если он гуляет, идеальные фасады перестают сходиться в одну плоскость уже через сезон. Мы собираем корпуса из высокоплотной плиты Egger E0.5 толщиной 18 мм (класс эмиссии E0.5 — без запаха формальдегида в закрытой кухне), задняя стенка — ХДФ 4 мм во фрезерованный паз по всему периметру, а не "прибита гвоздями сзади". Все силовые соединения — скрытые стяжки под ключ, полки 18 мм. Такой корпус держит диагонали годами: выставили фасады один раз на монтаже — и зазоры не уезжают. Эконом-путь: рыхлая плита 16 мм, ДВП на гвоздях и скобах, пластиковые заглушки вместо стяжек. ДВП гуляет от влажности, соединения разбалтываются, и через два года зазоры выглядят "лесенкой" — а виноватым назначают "усадку дома".</p>
+            <div class="table-responsive" tabindex="0" aria-label="Таблица сравнения жесткости геометрии корпуса">
+              <table class="quality-table">
+                <thead><tr><th scope="col">Параметр</th><th scope="col">Инженерный стандарт МОНОЛИТ</th><th scope="col">Эконом-цех / Салонный посредник</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Плита корпуса</th><td>Egger E0.5, 18 мм, высокая плотность</td><td>Рыхлая ЛДСП 16 мм</td></tr>
+                  <tr><th scope="row">Задняя стенка</th><td>ХДФ 4 мм во фрезерованный паз по периметру</td><td>ДВП на гвоздях и скобах, сверху заглушки</td></tr>
+                  <tr><th scope="row">Силовые соединения</th><td>Скрытые стяжки, сборка на стапеле с контролем диагоналей</td><td>Эксцентрики «по месту», сборка в квартире</td></tr>
+                  <tr><th scope="row">Полки и перегородки</th><td>18 мм на скрытых полкодержателях</td><td>10–16 мм, прогиб под кастрюлями</td></tr>
+                  <tr><th scope="row">Геометрия через 5 лет</th><td>Диагонали стабильны, фасады в одной плоскости</td><td>Провисание, зазоры «лесенкой»</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="quality-panel is-hidden" id="panel-Q3-HW" role="tabpanel" aria-labelledby="tab-Q3-HW" tabindex="0" hidden>
+            <h3>Узел 03 — Ресурс механизмов</h3>
+            <p class="quality-panel__copy">Ящики и подъемники открываются по 10–15 раз в день — это самый нагруженный слой мебели, и именно на нем сидит самая тихая экономия. В комплекте "Премиум Австрия/Германия" мы ставим системы Blum Legrabox и подъемники Aventos HF, а также Hettich AvanTech YOU: скрытые направляющие с синхронизацией, плавными доводчиками и заявленным ресурсом 100 000 циклов — это больше 25 лет ежедневной эксплуатации до первого ремонта. Широкие ящики идут только с синхронизаторами: фасад не перекашивает, дно не провисает под нагрузкой до 50 кг. Эконом-вариант — тонкостенные роликовые направляющие без синхронизаторов: стук при закрывании, перекошенный фасад, а через два года — заклинивший ящик с кастрюлями, который проще демонтировать, чем чинить.</p>
+            <div class="table-responsive" tabindex="0" aria-label="Таблица сравнения ресурса механизмов">
+              <table class="quality-table">
+                <thead><tr><th scope="col">Параметр</th><th scope="col">Инженерный стандарт МОНОЛИТ</th><th scope="col">Эконом-цех / Салонный посредник</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Направляющие</th><td>Blum Legrabox / Hettich AvanTech YOU, скрытые, с доводчиком</td><td>Тонкостенные роликовые, без синхронизаторов</td></tr>
+                  <tr><th scope="row">Нагрузка на ящик</th><td>До 50 кг, дно не провисает</td><td>3–15 кг, дно «козлом» под кастрюлями</td></tr>
+                  <tr><th scope="row">Ресурс циклов</th><td>100 000 (более 25 лет в семье из 4 человек)</td><td>Не нормируется производителем</td></tr>
+                  <tr><th scope="row">Подъемники высоких антресолей</th><td>Blum Aventos HF, плавный ход и фиксация</td><td>Noname-газлифты, фасад «стреляет»</td></tr>
+                  <tr><th scope="row">Гарантия и замена</th><td>5 лет, выезд инженера с запчастями</td><td>«Гарантия производителя» — ищите салон сами</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="quality-panel is-hidden" id="panel-Q4-MOUNT" role="tabpanel" aria-labelledby="tab-Q4-MOUNT" tabindex="0" hidden>
+            <h3>Узел 04 — Примыкание к потолку и стенам</h3>
+            <p class="quality-panel__copy">Кухня в потолок не прощает рулетки: стены и потолки квартирной стройки уходят от вертикали на 10–30 мм, и каждая десятая доля — это зазор, который видно. Мы сканируем геометрию помещения лазерным 3D-дальномером Leica — 12 и более точек на каждую стену — и строим карту зазоров: компенсация неровностей закладывается в чертеж и отрабатывается присадкой ЧПУ с точностью 0.1 мм. У потолка оставляем теневой зазор 3.0 мм по всему периметру: кухня "не трется" о плиту перекрытия, а линия примыкания выглядит как архитектурный шов, а не как щель, замазанная герметиком. Монтаж — чистый: все подрезки выполняются в цехе, на объекте работают только со строительными пылесосами Festool. Эконом-цех меряет рулеткой в двух точках, пилит лобзиком прямо в квартире, а зазор у потолка в 20–60 мм прикрывает "гуманитарной" планкой.</p>
+            <div class="table-responsive" tabindex="0" aria-label="Таблица сравнения примыкания к потолку и стенам">
+              <table class="quality-table">
+                <thead><tr><th scope="col">Параметр</th><th scope="col">Инженерный стандарт МОНОЛИТ</th><th scope="col">Эконом-цех / Салонный посредник</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Замер</th><td>Лазерное 3D-сканирование, 12+ точек на стену, карта зазоров</td><td>Рулетка в 2 точках «на глаз»</td></tr>
+                  <tr><th scope="row">Присадка</th><td>ЧПУ 0.1 мм, компенсация геометрии зашита в чертеж</td><td>Ручная сверловка по месту</td></tr>
+                  <tr><th scope="row">Зазор у потолка</th><td>3.0 мм теневой зазор по периметру</td><td>20–60 мм, закрытый накладной планкой</td></tr>
+                  <tr><th scope="row">Розетки и вода</th><td>Вывод по чертежу с точностью ±1.0 мм</td><td>«Уже так повесили — двигайте мебель»</td></tr>
+                  <tr><th scope="row">Чистота монтажа</th><td>Подрезка в цехе, сборка с пылесосами Festool</td><td>Распил лобзиком в квартире, пыль по всей кухне</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="compare-section" id="compare" aria-label="Сравнение 3D-чертежа и реальной кухни">
+      <div class="container">
+        <header class="section-heading compare-heading">
+          <p class="section-kicker mono">ОЖИДАНИЕ VS РЕАЛЬНОСТЬ · ПРОЕКТ М-01</p>
+          <h2>Мы обещаем не "похоже на рендер". Мы обещаем миллиметр в миллиметр.</h2>
+          <p class="section-intro">Слева — рабочий CAD-чертеж флагманской кухни М-01 с размерными линиями и привязками электрики. Справа — фото той же кухни после монтажа, в том же ракурсе, в вечернем свете 3000K. Потяните шторку: линии чертежа ложатся на фасады и розетки смонтированной кухни. Так мы принимаем проект сами — и то же самое предлагаем сделать вам на приемке.</p>
+        </header>
+        <div class="compare-controls">
+          <div class="compare-presets" role="group" aria-label="Быстрые режимы сравнения">
+            <button type="button" class="btn btn-outline compare-preset-btn" data-split-preset="100" aria-pressed="false">100% Чертеж Базис-CAD</button>
+            <button type="button" class="btn btn-outline compare-preset-btn is-active" data-split-preset="50" aria-pressed="true">50/50 Сравнение</button>
+            <button type="button" class="btn btn-outline compare-preset-btn" data-split-preset="0" aria-pressed="false">100% Смонтированная кухня</button>
+          </div>
+        </div>
+        <div class="compare-stage split-50" id="compare-stage">
+          <img src="images/real-mounted-kitchen.jpg" alt="Смонтированная кухня МОНОЛИТ М-01 в вечернем свете 3000K — совпадение с чертежом 1-в-1" class="compare-img compare-img-base" width="1600" height="1067" loading="lazy">
+          <span class="compare-label compare-label--real mono">РЕАЛЬНЫЙ ОБЪЕКТ ПОСЛЕ МОНТАЖА · 3000K</span>
+          <div class="compare-overlay">
+            <img src="images/cad-blueprint-kitchen.jpg" alt="Инженерный 3D CAD-чертеж кухни М-01 с размерными линиями в миллиметрах и привязками розеток" class="compare-img compare-img-overlay" width="1600" height="1067" loading="lazy">
+            <span class="compare-label compare-label--base mono">CAD-ЧЕРТЕЖ БАЗИС · ДОПУСК ±0.1 ММ</span>
+          </div>
+          <div class="compare-handle" aria-hidden="true"><span class="compare-handle-knob">⇄</span></div>
+          <input type="range" class="compare-range" id="compare-range" min="0" max="100" step="1" value="50" aria-label="Сравнение инженерного чертежа и фотографии смонтированной кухни в процентах">
+        </div>
+        <ul class="compare-specs" aria-label="Контрольные допуски проекта">
+          <li><span>Теневой зазор у потолка:</span><strong class="mono">3.0 мм</strong></li>
+          <li><span>Еврозапил кварца без плинтуса:</span><strong class="mono">0.1 мм</strong></li>
+          <li><span>Точность выводов розеток и воды:</span><strong class="mono">±1.0 мм</strong></li>
+        </ul>
+        <div class="acceptance-block">
+          <h3>3 контрольные точки приемки по технадзору</h3>
+          <ol class="acceptance-points">
+            <li>
+              <h4>1. Плоскость фасадов.</h4>
+              <p>Прикладываем правило 2 м к лицевым кромкам: просвет в любой точке — не более 0.5 мм; стыки соседних фасадов проверяем щупом. Не сошлось — выставляем заново до подписания, без споров.</p>
+            </li>
+            <li>
+              <h4>2. Примыкание к потолку.</h4>
+              <p>Теневой зазор 3.0 ± 0.5 мм по всему периметру кухни, без клиньев, подкладок и герметика. Проверяется щупом в 8 контрольных точках при заказчике.</p>
+            </li>
+            <li>
+              <h4>3. Инженерные выводы.</h4>
+              <p>Розетки, водорозетки и вывод вытяжки совпадают с чертежом в пределах ±1.0 мм — проверяем лазерным нивелиром относительно короба кухни. Совпадение значит, что электриков и мебельщиков связал один чертеж, а не переписка в мессенджере.</p>
+            </li>
+          </ol>
+          <p class="acceptance-note">Если хотя бы одна точка не сходится — акт не подписывается, и мы не получаем последние 10% оплаты. Это правило договора, а не маркетинговый слайд.</p>
+        </div>
+      </div>
+    </section>
+    <section class="calculator-section" id="calculator" aria-label="Инженерный калькулятор сметы и спецификация">
+      <div class="container calculator-container">
+        <p class="demo-banner" role="note">⚠️ ДЕМО-РЕЖИМ ПОРТФОЛИО (FAIL-CLOSED): Калькулятор рассчитывает точную инженерную смету по формулам фабрики, но отправка заявок заблокирована. Не вводите реальные персональные данные.</p>
+        <header class="section-heading calculator-heading">
+          <h2>Инженерный калькулятор сметы и Бланк спецификации</h2>
+          <p class="section-intro">Калькулятор рассчитывает точную инженерную смету по формулам фабрики</p>
+          <div class="calculator-heading__actions">
+            <p class="calc-active-preset mono" id="calc-active-preset" aria-live="polite">Активная конфигурация: Проект М-01 «Базальт &amp; Американский орех»</p>
+            <button type="button" class="btn btn-outline" id="calc-reset-btn">Сбросить расчет к М-01</button>
+          </div>
+        </header>
+
+        <div class="calculator-grid">
+          <div class="calc-controls">
+            <fieldset class="calc-step">
+              <legend><span class="calc-step__number mono">01</span><span>Планировка</span></legend>
+              <div class="choice-grid choice-grid--layout">
+                <label class="choice-card">
+                  <input type="radio" name="layout" value="L_STRAIGHT">
+                  <span class="choice-card__content"><strong>Прямая кухня</strong><span class="choice-card__meta mono">20 раб. дней</span></span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="layout" value="L_CORNER">
+                  <span class="choice-card__content"><strong>Угловая Г-образная</strong><span class="choice-card__meta mono">24 раб. дня</span></span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="layout" value="L_USHAPE">
+                  <span class="choice-card__content"><strong>П-образная кухня</strong><span class="choice-card__meta mono">26 раб. дней</span></span>
+                </label>
+                <label class="choice-card is-selected">
+                  <input type="radio" name="layout" value="L_ISLAND" checked>
+                  <span class="choice-card__content"><strong>Кухня с островом</strong><span class="choice-card__meta mono">28 раб. дней</span></span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="layout" value="L_WARDROBE">
+                  <span class="choice-card__content"><strong>Встроенный шкаф / Гардеробная в потолок</strong><span class="choice-card__meta mono">18 раб. дней</span></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="calc-step calc-step--length">
+              <legend><span class="calc-step__number mono">02</span><span>Длина по стенам</span></legend>
+              <div class="range-control">
+                <label class="visually-hidden" for="calc-length-dm">Общая длина по стенам</label>
+                <input type="range" id="calc-length-dm" name="length_dm" min="15" max="80" step="5" value="40">
+                <output id="calc-length-output" class="mono" for="calc-length-dm">4,0 п.м.</output>
+              </div>
+              <p class="calc-hint">Меряется по стене от угла до угла. Инженер уточнит фактическую геометрию на замере</p>
+            </fieldset>
+
+            <fieldset class="calc-step">
+              <legend><span class="calc-step__number mono">03</span><span>Высота</span></legend>
+              <div class="choice-grid">
+                <label class="choice-card">
+                  <input type="radio" name="height_tier" value="H_STD">
+                  <span class="choice-card__content"><strong>Стандартная двухъярусная</strong><span>до 2400 мм</span></span>
+                </label>
+                <label class="choice-card is-selected">
+                  <input type="radio" name="height_tier" value="H_CEILING" checked>
+                  <span class="choice-card__content"><strong>В потолок с 3-м ярусом антресолей</strong><span>до 2950 мм · +35% полезного объема</span></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="calc-step">
+              <legend><span class="calc-step__number mono">04</span><span>Фасады и корпус</span></legend>
+              <div class="choice-grid">
+                <label class="choice-card">
+                  <input type="radio" name="facade" value="F_SOFT">
+                  <span class="choice-card__content"><strong>МДФ Soft-Touch + лазерная PUR-кромка</strong><span class="choice-card__meta mono">44 000 ₽/п.м.</span></span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="facade" value="F_ENAMEL">
+                  <span class="choice-card__content"><strong>Матовая эмаль, 7 слоев RAL/NCS, ручная полировка</strong><span class="choice-card__meta mono">56 000 ₽/п.м.</span></span>
+                </label>
+                <label class="choice-card is-selected">
+                  <input type="radio" name="facade" value="F_FENIX" checked>
+                  <span class="choice-card__content"><strong>Fenix NTM (Италия) + шпон американского ореха</strong><span class="choice-card__meta mono">68 000 ₽/п.м.</span></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="calc-step">
+              <legend><span class="calc-step__number mono">05</span><span>Столешница</span></legend>
+              <div class="choice-grid">
+                <label class="choice-card">
+                  <input type="radio" name="top" value="T_HPL">
+                  <span class="choice-card__content"><strong>HPL-компакт с еврозапилом</strong><span class="choice-card__meta mono">14 000 ₽/п.м.</span></span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="top" value="T_ACRYLIC">
+                  <span class="choice-card__content"><strong>Акриловый камень Grandex, бесшовная склейка</strong><span class="choice-card__meta mono">24 000 ₽/п.м.</span></span>
+                </label>
+                <label class="choice-card is-selected">
+                  <input type="radio" name="top" value="T_QUARTZ" checked>
+                  <span class="choice-card__content"><strong>Кварцевый агломерат: нож и горячая посуда до 280°C</strong><span class="choice-card__meta mono">34 000 ₽/п.м.</span></span>
+                </label>
+                <label class="choice-card">
+                  <input type="radio" name="top" value="T_NONE">
+                  <span class="choice-card__content"><strong>Без столешницы (гардеробная / под свою)</strong><span class="choice-card__meta mono">0 ₽</span></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="calc-step">
+              <legend><span class="calc-step__number mono">06</span><span>Фурнитура</span></legend>
+              <div class="choice-grid">
+                <label class="choice-card">
+                  <input type="radio" name="hardware" value="H_COMFORT">
+                  <span class="choice-card__content"><strong>Инженерный Комфорт: скрытые направляющие с доводчиками, до 30 кг</strong><span class="choice-card__meta mono">11 000 ₽/п.м.</span></span>
+                </label>
+                <label class="choice-card is-selected">
+                  <input type="radio" name="hardware" value="H_BLUM" checked>
+                  <span class="choice-card__content"><strong>Премиум Австрия/Германия: Blum Legrabox / Aventos HF, Hettich, до 50 кг, 100 000 циклов</strong><span class="choice-card__meta mono">22 000 ₽/п.м.</span></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="calc-step">
+              <legend><span class="calc-step__number mono">07</span><span>Инженерные опции</span></legend>
+              <div class="choice-grid">
+                <label class="choice-card is-selected">
+                  <input type="checkbox" name="addons" value="OPT_LED" checked>
+                  <span class="choice-card__content"><strong>LED 3000K с ИК-датчиком взмаха</strong><span class="choice-card__meta mono">+18 000 ₽</span></span>
+                </label>
+                <label class="choice-card is-selected">
+                  <input type="checkbox" name="addons" value="OPT_GLASS" checked>
+                  <span class="choice-card__content"><strong>Витрина Stopsol / Flutes в анодированном профиле</strong><span class="choice-card__meta mono">+28 000 ₽</span></span>
+                </label>
+                <label class="choice-card">
+                  <input type="checkbox" name="addons" value="OPT_SINK_UNDER">
+                  <span class="choice-card__content"><strong>Узел подстольного монтажа мойки</strong><span class="choice-card__meta mono">+14 000 ₽</span></span>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="calc-step gift-step">
+              <legend><span class="calc-step__title">Выбор гарантированного подарка от фабрики</span><span class="gift-step__price mono">0 ₽</span></legend>
+              <div class="choice-grid">
+                <label class="choice-card gift-card is-selected">
+                  <input type="radio" name="gift" value="GIFT_BLUEPRINT" checked>
+                  <span class="choice-card__content">
+                    <strong>Инженерная схема разводки электрики, розеток и водорозеток для ваших строителей</strong>
+                    <span class="gift-card__value">15 000 ₽ — Бесплатно</span>
+                    <span>Чертеж в мм с привязками всех розеток, водорозеток и вывода вытяжки. Ваши строители выведут электрику с точностью ±1.0 мм — мебель встанет без переделок и переносок</span>
+                  </span>
+                </label>
+                <label class="choice-card gift-card">
+                  <input type="radio" name="gift" value="GIFT_SINK">
+                  <span class="choice-card__content">
+                    <strong>Глубокая кварцевая мойка подстольного монтажа в цвет столешницы</strong>
+                    <span class="gift-card__value">24 000 ₽ — Бесплатно при заказе кухни от 350 000 ₽</span>
+                    <span>Мойка подстольного монтажа клеится в столешницу бесшовно: ни бортика, ни щели, где заводится грязь. Гигиеничный алюминиевый поддон в базе — в подарок</span>
+                    <span class="gift-card__condition">Доступно при заказе от 350 000 ₽</span>
+                  </span>
+                </label>
+                <label class="choice-card gift-card">
+                  <input type="radio" name="gift" value="GIFT_ORGANIZER">
+                  <span class="choice-card__content">
+                    <strong>Металлический лоток-органайзер антрацит в ящик 600–800 мм</strong>
+                    <span class="gift-card__value">9 500 ₽ — Бесплатно</span>
+                    <span>Врезной металлический лоток в ящик у плиты: ложки, лопатки и специи — в одной плоскости, мыть за 30 секунд</span>
+                  </span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="promo-control">
+              <label for="calc-promo-input">Промокод</label>
+              <div class="promo-control__entry">
+                <input type="text" id="calc-promo-input" name="promo_code" placeholder="Промокод (например: MONOLITH5)" autocomplete="off">
+                <button type="button" class="btn btn-outline" id="calc-promo-btn">Применить</button>
+              </div>
+              <p class="promo-status mono" id="calc-promo-status" aria-live="polite">Привилегия новосела / архитектора: промокод MONOLITH5 (−5% на корпус и фасады)</p>
+            </div>
+          </div>
+
+          <aside class="spec-sheet" aria-labelledby="spec-sheet-title">
+            <header class="spec-sheet__header">
+              <p class="spec-sheet__eyebrow mono">МОНОЛИТ // АТЕЛЬЕ 0.1 ММ</p>
+              <h3 id="spec-sheet-title">Бланк Инженерной Спецификации № MNL-2026</h3>
+              <p class="spec-sheet__number mono">№ MNL-2026</p>
+              <p class="spec-sheet__status mono">Статус: черновик до фиксации в договоре</p>
+              <p class="spec-config-summary mono" id="spec-config-summary" aria-live="polite">L_ISLAND · 4,0 п.м. · H_CEILING · F_FENIX · T_QUARTZ · H_BLUM · OPT_LED · OPT_GLASS</p>
+            </header>
+
+            <dl class="spec-costs" aria-label="Расчет стоимости">
+              <div class="spec-cost-row"><dt>Корпус и фасады (включая узлы планировки):</dt><dd class="mono" id="spec-corpus-cost">416 600 ₽</dd></div>
+              <div class="spec-cost-row"><dt>Столешница и рабочая поверхность:</dt><dd class="mono" id="spec-top-cost">136 000 ₽</dd></div>
+              <div class="spec-cost-row"><dt>Фурнитура и системы выдвижения:</dt><dd class="mono" id="spec-hardware-cost">88 000 ₽</dd></div>
+              <div class="spec-cost-row"><dt>Инженерные опции:</dt><dd class="mono" id="spec-addons-cost">46 000 ₽</dd></div>
+              <div class="spec-cost-row spec-cost-row--total"><dt>Итого по спецификации:</dt><dd><strong class="mono" id="spec-total-price">686 600 ₽</strong></dd></div>
+              <div class="spec-cost-row spec-discount-row is-hidden" id="spec-discount-row"><dt>Скидка по промокоду MONOLITH5:</dt><dd class="mono" id="spec-discount-amount">−0 ₽</dd></div>
+              <div class="spec-cost-row spec-cost-row--final"><dt>К оплате по договору:</dt><dd><strong class="spec-final-price mono" id="spec-final-price">686 600 ₽</strong></dd></div>
+            </dl>
+
+            <dl class="spec-terms">
+              <div><dt>Срок производства:</dt><dd><strong class="mono" id="spec-lead-time">28 раб. дней</strong><span>(фиксируется в договоре, пени 0.5%/день просрочки)</span></dd></div>
+              <div><dt>Подарок от фабрики:</dt><dd id="spec-gift-name">Инженерная схема разводки электрики, розеток и водорозеток</dd></div>
+              <div><dt>Гарантия:</dt><dd><strong>5 лет</strong></dd></div>
+            </dl>
+
+            <form class="estimate-form" id="estimate-form" novalidate>
+              <h4>Первый шаг — безопасный: выберите формат и получите номер спецификации</h4>
+              <fieldset class="action-choice">
+                <legend>Выбор формата безопасного первого шага</legend>
+                <label class="action-card">
+                  <input type="radio" name="action_type" value="ACT_ESTIMATE" checked>
+                  <span class="choice-card__content"><strong>Зафиксировать смету на 30 дней</strong><span>Получите PDF-спецификацию с картой розеток и суммой, замороженной на 30 календарных дней — цены материалов в договоре не пересматриваются</span></span>
+                </label>
+                <label class="action-card">
+                  <input type="radio" name="action_type" value="ACT_ENGINEER">
+                  <span class="choice-card__content"><strong>Вызвать инженера-замерщика</strong><span>Приедет с лазерным 3D-сканером Leica и боксом из 80+ образцов фасадов и камня. Бесплатно по Москве и МО, ни к чему не обязывает</span></span>
+                </label>
+                <label class="action-card">
+                  <input type="radio" name="action_type" value="ACT_SHOWROOM">
+                  <span class="choice-card__content"><strong>Записаться на экскурсию в цех и шоурум</strong><span>2 часа с главным технологом: раскрой, кромление PUR, присадка ЧПУ и стенд брака эконом-цехов. Адрес: Бережковская наб., 20, стр. 19</span></span>
+                </label>
+              </fieldset>
+
+              <p class="form-demo-warning" role="note" aria-live="polite">⚠️ Демо-режим: заявка никуда не отправляется и не сохраняется. Пожалуйста, используйте тестовые данные.</p>
+
+              <div class="form-field">
+                <label for="form-name">Имя</label>
+                <input type="text" id="form-name" name="name" minlength="2" maxlength="60" required autocomplete="name" aria-describedby="error-name">
+                <span class="field-error" id="error-name" role="alert"></span>
+              </div>
+              <div class="form-field">
+                <label for="form-phone">Телефон</label>
+                <input type="tel" id="form-phone" name="phone" placeholder="+7 (___) ___-__-__" required autocomplete="tel" aria-describedby="error-phone">
+                <span class="field-error" id="error-phone" role="alert"></span>
+              </div>
+              <div class="form-field">
+                <label for="form-comment">ЖК / Район или комментарий по габаритам</label>
+                <textarea id="form-comment" name="comment" maxlength="200" rows="3" aria-describedby="comment-help"></textarea>
+                <span class="field-help" id="comment-help">До 200 символов</span>
+              </div>
+              <div class="hp-field" aria-hidden="true">
+                <label for="form-website">Не заполняйте это поле</label>
+                <input type="text" id="form-website" name="website" tabindex="-1" autocomplete="off">
+              </div>
+              <div class="form-consent">
+                <input type="checkbox" id="form-consent" name="consent" aria-describedby="error-consent">
+                <div class="form-consent__copy">
+                  <label for="form-consent">Согласие на обработку персональных данных</label>
+                  <button type="button" class="inline-link-btn" data-open-modal="privacy-modal">Политика конфиденциальности</button>
+                </div>
+              </div>
+              <span class="field-error" id="error-consent" role="alert"></span>
+              <button type="submit" class="btn btn-primary form-submit-btn" id="form-submit-btn" disabled>Отправить и получить номер спецификации</button>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+    <section class="process-section" id="process" aria-label="Лазерный 3D-замер и этапы работы по договору"></section>
+    <section class="reviews-section" id="reviews" aria-label="Кейсы и отзывы заказчиков"></section>
+    <section class="faq-section" id="faq" aria-label="Инженерный FAQ"></section>
+  </main>
+  <footer class="site-footer" id="footer"></footer>
+  <div class="modal-backdrop is-hidden" id="privacy-modal" role="dialog" aria-modal="true" aria-hidden="true"></div>
+  <div class="modal-backdrop is-hidden" id="estimate-modal" role="dialog" aria-modal="true" aria-hidden="true"></div>
+</body>
+</html>
