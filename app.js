@@ -411,6 +411,186 @@ if (typeof document !== "undefined") {
     applySplit(compareRange.value);
   }
 
+  const faq = document.querySelector("#faq");
+
+  if (faq) {
+    faq.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) {
+        return;
+      }
+
+      const question = event.target.closest(".faq-question");
+
+      if (!(question instanceof HTMLButtonElement) || !faq.contains(question)) {
+        return;
+      }
+
+      const targetPanelId = question.getAttribute("aria-controls");
+      const targetPanel = targetPanelId ? document.getElementById(targetPanelId) : null;
+
+      if (!(targetPanel instanceof HTMLElement)) {
+        throw new Error("The FAQ question is missing its controlled panel.");
+      }
+
+      const shouldOpen = question.getAttribute("aria-expanded") !== "true";
+
+      faq.querySelectorAll(".faq-item").forEach((item) => {
+        const itemQuestion = item.querySelector(".faq-question");
+        const itemPanelId = itemQuestion && itemQuestion.getAttribute("aria-controls");
+        const itemPanel = itemPanelId ? document.getElementById(itemPanelId) : null;
+
+        if (!(itemQuestion instanceof HTMLButtonElement) || !(itemPanel instanceof HTMLElement)) {
+          throw new Error("The FAQ item markup is incomplete.");
+        }
+
+        const isOpen = shouldOpen && itemQuestion === question;
+        itemQuestion.setAttribute("aria-expanded", String(isOpen));
+        itemPanel.hidden = !isOpen;
+        item.classList.toggle("is-open", isOpen);
+      });
+    });
+  }
+
+  const modalFocusableSelector = [
+    "a[href]",
+    "button:not([disabled])",
+    "input:not([disabled])",
+    "select:not([disabled])",
+    "textarea:not([disabled])",
+    '[tabindex]:not([tabindex="-1"])'
+  ].join(", ");
+  let activeModal = null;
+  let modalOpener = null;
+
+  function getModalFocusableElements(modal) {
+    return Array.from(modal.querySelectorAll(modalFocusableSelector))
+      .filter((element) => element instanceof HTMLElement
+        && !element.hasAttribute("hidden")
+        && element.getAttribute("aria-hidden") !== "true"
+        && element.getClientRects().length > 0);
+  }
+
+  function closeModal(modal, restoreFocus) {
+    if (!(modal instanceof HTMLElement)) {
+      return;
+    }
+
+    modal.classList.add("is-hidden");
+    modal.setAttribute("aria-hidden", "true");
+
+    if (activeModal === modal) {
+      activeModal = null;
+      document.body.classList.remove("modal-open");
+    }
+
+    const opener = modalOpener;
+    modalOpener = null;
+
+    if (restoreFocus && opener instanceof HTMLElement && opener.isConnected) {
+      opener.focus();
+    }
+  }
+
+  function openModal(modalId, opener) {
+    const modal = document.getElementById(modalId);
+
+    if (!(modal instanceof HTMLElement) || !modal.classList.contains("modal-backdrop")) {
+      throw new Error(`Missing modal: #${modalId}`);
+    }
+
+    if (activeModal && activeModal !== modal) {
+      closeModal(activeModal, false);
+    }
+
+    modalOpener = opener instanceof HTMLElement
+      ? opener
+      : document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    activeModal = modal;
+    modal.classList.remove("is-hidden");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("modal-open");
+
+    window.requestAnimationFrame(() => {
+      if (activeModal !== modal) {
+        return;
+      }
+
+      const focusableElements = getModalFocusableElements(modal);
+      const dialog = modal.querySelector(".modal-dialog");
+
+      if (focusableElements.length > 0) {
+        focusableElements[0].focus();
+      } else if (dialog instanceof HTMLElement) {
+        dialog.focus();
+      }
+    });
+  }
+
+  document.addEventListener("click", (event) => {
+    if (!(event.target instanceof Element)) {
+      return;
+    }
+
+    const openButton = event.target.closest("[data-open-modal]");
+
+    if (openButton instanceof HTMLElement) {
+      event.preventDefault();
+      openModal(openButton.dataset.openModal, openButton);
+      return;
+    }
+
+    const closeButton = event.target.closest("[data-close-modal]");
+
+    if (closeButton && activeModal && activeModal.contains(closeButton)) {
+      closeModal(activeModal, true);
+      return;
+    }
+
+    if (activeModal && event.target === activeModal) {
+      closeModal(activeModal, true);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (!activeModal) {
+      return;
+    }
+
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeModal(activeModal, true);
+      return;
+    }
+
+    if (event.key !== "Tab") {
+      return;
+    }
+
+    const focusableElements = getModalFocusableElements(activeModal);
+    const dialog = activeModal.querySelector(".modal-dialog");
+
+    if (focusableElements.length === 0) {
+      event.preventDefault();
+      if (dialog instanceof HTMLElement) {
+        dialog.focus();
+      }
+      return;
+    }
+
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+
+    if (event.shiftKey && (document.activeElement === firstElement || !activeModal.contains(document.activeElement))) {
+      event.preventDefault();
+      lastElement.focus();
+    } else if (!event.shiftKey && (document.activeElement === lastElement || !activeModal.contains(document.activeElement))) {
+      event.preventDefault();
+      firstElement.focus();
+    }
+  });
+
   const calculator = document.querySelector("#calculator");
   const calcControls = calculator && calculator.querySelector(".calc-controls");
   const estimateForm = document.querySelector("#estimate-form");
@@ -429,6 +609,13 @@ if (typeof document !== "undefined") {
     const submitButton = estimateForm.querySelector("#form-submit-btn");
     const consentInput = estimateForm.querySelector("#form-consent");
     const phoneInput = estimateForm.querySelector("#form-phone");
+    const nameInput = estimateForm.querySelector("#form-name");
+    const commentInput = estimateForm.querySelector("#form-comment");
+    const websiteInput = estimateForm.querySelector("#form-website");
+    const nameError = estimateForm.querySelector("#error-name");
+    const phoneError = estimateForm.querySelector("#error-phone");
+    const consentError = estimateForm.querySelector("#error-consent");
+    const formStatus = estimateForm.querySelector("#form-submit-status");
     const firstStep = calculator.querySelector(".calc-step");
     const projectCards = Array.from(document.querySelectorAll(".project-card[data-project]"));
     const requiredOutputIds = [
@@ -454,6 +641,13 @@ if (typeof document !== "undefined") {
       || !(submitButton instanceof HTMLButtonElement)
       || !(consentInput instanceof HTMLInputElement)
       || !(phoneInput instanceof HTMLInputElement)
+      || !(nameInput instanceof HTMLInputElement)
+      || !(commentInput instanceof HTMLTextAreaElement)
+      || !(websiteInput instanceof HTMLInputElement)
+      || !(nameError instanceof HTMLElement)
+      || !(phoneError instanceof HTMLElement)
+      || !(consentError instanceof HTMLElement)
+      || !(formStatus instanceof HTMLElement)
       || !(firstStep instanceof HTMLFieldSetElement)
       || !(presetLabel instanceof HTMLElement)) {
       throw new Error("The calculator markup is incomplete.");
@@ -860,25 +1054,230 @@ if (typeof document !== "undefined") {
         : `+7 (${area}) ${firstPart}-${secondPart}-${thirdPart}`;
     });
 
-    const updateSubmitAvailability = () => {
-      submitButton.disabled = !consentInput.checked;
-    };
-
     const formDemoWarning = estimateForm.querySelector(".form-demo-warning");
 
     if (!(formDemoWarning instanceof HTMLElement)) {
       throw new Error("Missing the demo-mode form warning.");
     }
 
-    estimateForm.addEventListener("submit", (event) => {
+    let formSubmissionPending = false;
+
+    const updateSubmitAvailability = () => {
+      submitButton.disabled = formSubmissionPending || !consentInput.checked;
+    };
+
+    function setFormStatus(message) {
+      formStatus.textContent = message;
+      formStatus.classList.toggle("is-hidden", message.length === 0);
+    }
+
+    function setFieldError(element, message) {
+      element.textContent = message;
+    }
+
+    function validateEstimateForm() {
+      let firstInvalidField = null;
+      const trimmedName = nameInput.value.trim();
+      const phoneDigits = phoneInput.value.replace(/\D/g, "");
+
+      setFieldError(nameError, "");
+      setFieldError(phoneError, "");
+      setFieldError(consentError, "");
+      setFormStatus("");
+
+      if (trimmedName.length < 2 || trimmedName.length > 60 || /[\u0000-\u001f\u007f]/.test(trimmedName)) {
+        setFieldError(nameError, "Укажите имя длиной от 2 до 60 символов.");
+        firstInvalidField = nameInput;
+      }
+
+      if (!/^7\d{10}$/.test(phoneDigits)) {
+        setFieldError(phoneError, "Укажите корректный номер телефона.");
+        firstInvalidField = firstInvalidField || phoneInput;
+      }
+
+      if (commentInput.value.length > 200) {
+        setFormStatus("Комментарий не должен превышать 200 символов.");
+        firstInvalidField = firstInvalidField || commentInput;
+      }
+
+      if (websiteInput.value !== "") {
+        setFormStatus("Не удалось обработать заявку.");
+        return false;
+      }
+
+      if (!consentInput.checked) {
+        setFieldError(consentError, "Для продолжения необходимо согласие на обработку персональных данных.");
+        firstInvalidField = firstInvalidField || consentInput;
+      }
+
+      const actionInput = estimateForm.querySelector('input[name="action_type"]:checked');
+
+      if (!(actionInput instanceof HTMLInputElement)) {
+        setFormStatus("Выберите формат следующего шага.");
+        return false;
+      }
+
+      if (firstInvalidField) {
+        firstInvalidField.focus();
+        return false;
+      }
+
+      return true;
+    }
+
+    function updateEstimateModal(serverResponse, params, actionType) {
+      const estimate = serverResponse.estimate;
+      const requiredNumbers = [
+        "corpus_cost",
+        "top_cost",
+        "hardware_cost",
+        "addons_cost",
+        "discount_amount",
+        "total_price",
+        "final_price",
+        "lead_time_days"
+      ];
+
+      if (serverResponse.ok !== true
+        || !["demo", "production"].includes(serverResponse.mode)
+        || typeof serverResponse.spec_number !== "string"
+        || !/^MNL-\d{4}-\d{4}$/.test(serverResponse.spec_number)
+        || estimate === null
+        || typeof estimate !== "object"
+        || requiredNumbers.some((key) => !Number.isSafeInteger(estimate[key]) || estimate[key] < 0)) {
+        throw new Error("The server response did not contain a valid estimate.");
+      }
+
+      const modal = document.querySelector("#estimate-modal");
+      const modalOutputs = {
+        specNumber: modal && modal.querySelector("#modal-spec-number"),
+        config: modal && modal.querySelector("#modal-config-text"),
+        total: modal && modal.querySelector("#modal-total-price"),
+        discountRow: modal && modal.querySelector("#modal-discount-row"),
+        discountAmount: modal && modal.querySelector("#modal-discount-amount"),
+        final: modal && modal.querySelector("#modal-final-price"),
+        leadTime: modal && modal.querySelector("#modal-lead-time"),
+        gift: modal && modal.querySelector("#modal-gift-text"),
+        action: modal && modal.querySelector("#modal-action-text"),
+        demoBadge: modal && modal.querySelector(".modal-demo-badge"),
+        demoNote: modal && modal.querySelector(".modal-demo-note")
+      };
+
+      if (!(modal instanceof HTMLElement)
+        || Object.values(modalOutputs).some((output) => !(output instanceof HTMLElement))) {
+        throw new Error("The estimate modal markup is incomplete.");
+      }
+
+      const actionLabels = {
+        ACT_ESTIMATE: "Зафиксировать смету на 30 дней",
+        ACT_ENGINEER: "Вызвать инженера-замерщика",
+        ACT_SHOWROOM: "Записаться на экскурсию в цех и шоурум"
+      };
+
+      if (!hasOwn(actionLabels, actionType)) {
+        throw new Error("The selected estimate action is invalid.");
+      }
+
+      modalOutputs.specNumber.textContent = serverResponse.spec_number;
+      modalOutputs.config.textContent = [
+        TARIFFS.layouts[params.layout].name,
+        formatLength(params.length_dm),
+        TARIFFS.height_tiers[params.height_tier].name,
+        TARIFFS.facades[params.facade].name,
+        TARIFFS.tops[params.top].name,
+        TARIFFS.hardware[params.hardware].name,
+        ...params.addons.map((code) => TARIFFS.addons[code].name)
+      ].join(" · ");
+      modalOutputs.total.textContent = formatMoney(estimate.total_price);
+      modalOutputs.discountRow.classList.toggle("is-hidden", estimate.discount_amount === 0);
+      modalOutputs.discountAmount.textContent = formatDiscount(estimate.discount_amount);
+      modalOutputs.final.textContent = formatMoney(estimate.final_price);
+      modalOutputs.leadTime.textContent = `${estimate.lead_time_days} раб. дней`;
+      modalOutputs.gift.textContent = TARIFFS.gifts[params.gift].specName;
+      modalOutputs.action.textContent = actionLabels[actionType];
+      modalOutputs.demoBadge.classList.toggle("is-hidden", serverResponse.mode !== "demo");
+      modalOutputs.demoNote.classList.toggle("is-hidden", serverResponse.mode !== "demo");
+      openModal("estimate-modal", submitButton);
+    }
+
+    estimateForm.addEventListener("submit", async (event) => {
       event.preventDefault();
 
-      if (CONFIG.orderMode === "demo") {
-        formDemoWarning.textContent = "Демо-режим: данные не сохранены и никуда не отправлены. В рабочей версии на этот номер будет закреплена смета на 30 дней.";
+      if (!validateEstimateForm()) {
+        return;
+      }
+
+      if (CONFIG.orderMode !== "live" || window.location.protocol !== "https:") {
+        setFormStatus(CONFIG.orderMode === "demo"
+          ? "Демо-режим: заявка не отправлена, данные не сохранены."
+          : "Без защищенного соединения отправка заявки недоступна.");
+        return;
+      }
+
+      const params = getCurrentParams();
+      const actionInput = estimateForm.querySelector('input[name="action_type"]:checked');
+
+      if (!(actionInput instanceof HTMLInputElement)) {
+        setFormStatus("Выберите формат следующего шага.");
+        return;
+      }
+
+      const payload = {
+        ...params,
+        promo_code: params.promo_code.trim().toUpperCase(),
+        action_type: actionInput.value,
+        name: nameInput.value.trim(),
+        phone: phoneInput.value,
+        comment: commentInput.value.trim(),
+        consent: consentInput.checked,
+        website: websiteInput.value
+      };
+      const controller = new AbortController();
+      const timeoutId = window.setTimeout(() => controller.abort(), 10000);
+      formSubmissionPending = true;
+      updateSubmitAvailability();
+      setFormStatus("");
+
+      try {
+        const response = await fetch("send.php", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal: controller.signal
+        });
+        let serverResponse;
+
+        try {
+          serverResponse = await response.json();
+        } catch (error) {
+          throw new Error("The server returned an invalid response.");
+        }
+
+        if (!response.ok || serverResponse.ok !== true) {
+          throw new Error("The estimate was not accepted by the server.");
+        }
+
+        updateEstimateModal(serverResponse, params, actionInput.value);
+      } catch (error) {
+        console.error("Estimate submission failed.", error);
+        setFormStatus(error.name === "AbortError"
+          ? "Сервер не ответил вовремя. Заявка не зафиксирована."
+          : "Не удалось зафиксировать смету. Проверьте соединение и попробуйте позже.");
+      } finally {
+        window.clearTimeout(timeoutId);
+        formSubmissionPending = false;
+        updateSubmitAvailability();
       }
     });
 
     consentInput.addEventListener("change", updateSubmitAvailability);
+    consentInput.addEventListener("change", () => {
+      if (consentInput.checked) {
+        setFieldError(consentError, "");
+      }
+    });
+    nameInput.addEventListener("input", () => setFieldError(nameError, ""));
+    phoneInput.addEventListener("input", () => setFieldError(phoneError, ""));
     updateSubmitAvailability();
   }
 }
