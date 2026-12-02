@@ -1,0 +1,24 @@
+# ——— МОНОЛИТ: zero-trust v2.0.2 ———
+Options -Indexes
+
+# Строгий CSP и заголовки безопасности (без unsafe-inline)
+<IfModule mod_headers.c>
+    Header always set Content-Security-Policy "default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'"
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>
+
+# Запрет документации и данных
+<FilesMatch "\.(md|csv|log)$">
+    Require all denied
+</FilesMatch>
+
+# Запрет скрытых файлов (.git, .ht*…)
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
+
+# Каталог данных недоступен из веба
+RedirectMatch 404 ^/data/
