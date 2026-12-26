@@ -22,3 +22,11 @@ Options -Indexes
 
 # Каталог данных недоступен из веба
 RedirectMatch 404 ^/data/
+
+# Архивы и резервные копии не скачиваются (в архиве сборки лежит секрет)
+<FilesMatch "(?i)(\.(bak|old|orig|save|swp|zip|ps1)|~)$">
+    Require all denied
+</FilesMatch>
+
+# Скрытые папки (.git) и служебные скрипты, если сайт когда-то выложат целиком
+RedirectMatch 404 "(?i)/(\.(?!well-known(/|$))[^/]+|scripts)(/|$)"
