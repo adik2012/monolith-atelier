@@ -590,7 +590,7 @@ h4 {
 
 .hero-actions .btn-secondary {
   background: transparent;
-  color: var(--accent-wood);
+  color: var(--accent-primary);
 }
 
 .hero-actions .btn-secondary:hover:not(:disabled) {
@@ -641,6 +641,7 @@ h4 {
 
 .hero-passport-link {
   display: inline-block;
+  padding-block: 4px;
   margin-top: 8px;
   color: var(--accent-primary);
   font-size: 0.75rem;
@@ -2055,6 +2056,7 @@ h4 {
   }
 
   .hero-actions .btn {
+    flex: none;
     width: 100%;
   }
 
