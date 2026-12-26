@@ -1,0 +1,7 @@
+# Заявки и боевые сборки не должны попадать в GitHub
+*.csv
+monolith_private_data/
+monolith-prod*
+*.zip
+.env
+*.log

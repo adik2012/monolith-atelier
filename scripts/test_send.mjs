@@ -166,7 +166,7 @@ function runGoldenVectors() {
     const response = runPhpRequest(vector.params);
     assert.equal(response.ok, true, `${vector.id}: ok`);
     assert.equal(response.mode, "demo", `${vector.id}: mode`);
-    assert.match(response.spec_number, /^MNL-2026-\d{4}$/u, `${vector.id}: server specification number`);
+    assert.match(response.spec_number, /^MNL-\d{4}-\d{4}$/u, `${vector.id}: server specification number`);
     compareEstimate(response.estimate, vector.expected, `${vector.id} send.php`);
   }
   console.log("Block A — Golden Vectors Parity: 11/11 passed.");

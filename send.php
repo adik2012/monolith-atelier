@@ -220,6 +220,7 @@ function validateRequest(array $payload): array
     $name = trim($payload['name']);
     if (mb_strlen($name, 'UTF-8') < 2
         || mb_strlen($name, 'UTF-8') > 60
+        || preg_match('/\p{L}/u', $name) !== 1
         || preg_match('/[\x00-\x1F\x7F]/u', $name) !== 0) {
         requestFailure('invalid_name', 'name');
     }
@@ -288,8 +289,33 @@ function isPathWithin(string $path, string $root): bool
     return $path === $root || str_starts_with($path, $root . DIRECTORY_SEPARATOR);
 }
 
-function storeLead(array $params, array $estimate, string $specNumber): void
+function formatSpecNumber(string $year, int $number): string
 {
+    return 'MNL-' . $year . '-' . str_pad((string) $number, 4, '0', STR_PAD_LEFT);
+}
+
+// Вызывать только под блокировкой файла: тогда два запроса не получат один номер.
+function freeSpecNumber($handle, string $year, int $startNumber): string
+{
+    if (fseek($handle, 0, SEEK_SET) !== 0) {
+        requestFailure('storage_unavailable', null, 500);
+    }
+    $taken = [];
+    while (($line = fgetcsv($handle, null, ';', '"', '')) !== false) {
+        $taken[$line[0] ?? ''] = true;
+    }
+    for ($step = 0; $step < 10000; $step++) {
+        $candidate = formatSpecNumber($year, ($startNumber + $step) % 10000);
+        if (!isset($taken[$candidate])) {
+            return $candidate;
+        }
+    }
+    requestFailure('storage_unavailable', null, 500);
+}
+
+function storeLead(array $params, array $estimate, string $year, int $startNumber): string
+{
+    global $TARIFFS;
     $storageDirectory = realpath(dirname(LEADS_PATH));
     $webRoot = realpath(__DIR__);
 
@@ -334,54 +360,74 @@ function storeLead(array $params, array $estimate, string $specNumber): void
         }
 
         if ($fileStat['size'] === 0) {
+            if (fwrite($handle, "\xEF\xBB\xBF") === false) {
+                requestFailure('storage_unavailable', null, 500);
+            }
             $headerRow = [
-                'spec_number',
-                'created_at_utc',
-                'name',
-                'phone',
-                'comment',
-                'layout',
-                'length_dm',
-                'height_tier',
-                'facade',
-                'top',
-                'hardware',
-                'addons',
-                'gift',
-                'promo_code',
-                'action_type',
-                'corpus_cost',
-                'top_cost',
-                'hardware_cost',
-                'addons_cost',
-                'discount_amount',
-                'total_price',
-                'final_price',
-                'lead_time_days',
+                'Номер спецификации',
+                'Дата (UTC)',
+                'Имя клиента',
+                'Телефон',
+                'Комментарий',
+                'Планировка',
+                'Длина (дм)',
+                'Высота',
+                'Фасады',
+                'Столешница',
+                'Фурнитура',
+                'Доп. опции',
+                'Подарок',
+                'Промокод',
+                'Тип заявки',
+                'Корпус и фасады (руб.)',
+                'Столешница (руб.)',
+                'Фурнитура (руб.)',
+                'Доп. опции (руб.)',
+                'Скидка (руб.)',
+                'Итого до скидки (руб.)',
+                'Итого к оплате (руб.)',
+                'Срок изготовления (дн.)',
             ];
-            if (fputcsv($handle, $headerRow, ',', '"', '\\') === false) {
+            if (fputcsv($handle, $headerRow, ';', '"', '') === false) {
                 requestFailure('storage_unavailable', null, 500);
             }
         }
+        $specNumber = freeSpecNumber($handle, $year, $startNumber);
         if (fseek($handle, 0, SEEK_END) !== 0) {
             requestFailure('storage_unavailable', null, 500);
         }
 
+        $actionLabels = [
+            'ACT_ESTIMATE' => 'Получить смету',
+            'ACT_ENGINEER' => 'Вызов инженера-замерщика',
+            'ACT_SHOWROOM' => 'Запись в шоурум',
+        ];
+        $phoneDigits = ltrim($params['phone'], '+');
+        $formattedPhone = preg_replace('/^7(\d{3})(\d{3})(\d{2})(\d{2})$/', '7 ($1) $2-$3-$4', $phoneDigits) ?? $phoneDigits;
+
+        $addonNames = array_map(
+            static fn(string $code): string => $TARIFFS['addons'][$code]['name'] ?? $code,
+            $params['addons']
+        );
+        $giftName = $params['gift'] !== ''
+            ? ($TARIFFS['gifts'][$params['gift']]['specName'] ?? $TARIFFS['gifts'][$params['gift']]['name'] ?? $params['gift'])
+            : '';
+
         $textFields = [
             $specNumber,
-            gmdate('Y-m-d\TH:i:s\Z'),
+            gmdate('Y-m-d H:i:s'),
             $params['name'],
-            $params['phone'],
+            $formattedPhone,
             $params['comment'],
-            $params['layout'],
-            $params['height_tier'],
-            $params['facade'],
-            $params['top'],
-            $params['hardware'],
-            implode('|', $params['addons']),
-            $params['gift'],
+            $TARIFFS['layouts'][$params['layout']]['name'] ?? $params['layout'],
+            $TARIFFS['height_tiers'][$params['height_tier']]['name'] ?? $params['height_tier'],
+            $TARIFFS['facades'][$params['facade']]['name'] ?? $params['facade'],
+            $TARIFFS['tops'][$params['top']]['name'] ?? $params['top'],
+            $TARIFFS['hardware'][$params['hardware']]['name'] ?? $params['hardware'],
+            implode(' | ', $addonNames),
+            $giftName,
             $params['promo_code'],
-            $params['action_type'],
+            $actionLabels[$params['action_type']] ?? $params['action_type'],
         ];
         $textFields = array_map('csvSafe', $textFields);
 
@@ -411,7 +457,7 @@ function storeLead(array $params, array $estimate, string $specNumber): void
             $estimate['lead_time_days'],
         ];
 
-        if (fputcsv($handle, $row, ',', '"', '\\') === false || !fflush($handle)) {
+        if (fputcsv($handle, $row, ';', '"', '') === false || !fflush($handle)) {
             requestFailure('storage_unavailable', null, 500);
         }
     } finally {
@@ -420,6 +466,8 @@ function storeLead(array $params, array $estimate, string $specNumber): void
         }
         fclose($handle);
     }
+
+    return $specNumber;
 }
 
 function processRequestBody(string $raw): array
@@ -483,10 +531,11 @@ function processRequestBody(string $raw): array
         requestFailure('config_error', null, 500);
     }
 
-    $specNumber = 'MNL-2026-' . str_pad((string) random_int(0, 9999), 4, '0', STR_PAD_LEFT);
-    if (ORDER_MODE === 'production') {
-        storeLead($params, $estimate, $specNumber);
-    }
+    $year = gmdate('Y');
+    $number = random_int(0, 9999);
+    $specNumber = ORDER_MODE === 'production'
+        ? storeLead($params, $estimate, $year, $number)
+        : formatSpecNumber($year, $number);
 
     return [
         'status' => 200,
