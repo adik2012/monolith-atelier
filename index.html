@@ -624,7 +624,7 @@
                 <legend>Выбор формата безопасного первого шага</legend>
                 <label class="action-card">
                   <input type="radio" name="action_type" value="ACT_ESTIMATE" checked>
-                  <span class="choice-card__content"><strong>Зафиксировать смету на 30 дней</strong><span>Получите PDF-спецификацию с картой розеток и суммой, замороженной на 30 календарных дней — цены материалов в договоре не пересматриваются</span></span>
+                  <span class="choice-card__content"><strong>Зафиксировать смету на 30 дней</strong><span>Получите PDF-спецификацию с картой розеток и суммой, замороженной на 30 календарных дней — цены материалов в договоре не пересматриваются. <em>Пример услуги: в этом учебном проекте PDF не формируется.</em></span></span>
                 </label>
                 <label class="action-card">
                   <input type="radio" name="action_type" value="ACT_ENGINEER">
@@ -637,6 +637,7 @@
               </fieldset>
 
               <p class="form-demo-warning" role="note" aria-live="polite">⚠️ Демо-режим: заявка никуда не отправляется и не сохраняется. Пожалуйста, используйте тестовые данные.</p>
+              <p class="form-demo-warning is-hidden" data-mode="production">⚠️ Учебный проект: заявка сохраняется. Вводите только вымышленные имя и телефон.</p>
 
               <div class="form-field">
                 <label for="form-name">Имя</label>
@@ -660,8 +661,9 @@
               <div class="form-consent">
                 <input type="checkbox" id="form-consent" name="consent" aria-describedby="error-consent">
                 <div class="form-consent__copy">
-                  <label for="form-consent">Согласие на обработку персональных данных</label>
-                  <button type="button" class="inline-link-btn" data-open-modal="privacy-modal">Политика конфиденциальности</button>
+                  <label for="form-consent">Даю согласие на обработку персональных данных</label>
+                  <a class="inline-link-btn" href="soglasie.html" target="_blank" rel="noopener">Текст согласия</a>
+                  <a class="inline-link-btn" href="politika.html" target="_blank" rel="noopener">Политика обработки данных</a>
                 </div>
               </div>
               <span class="field-error" id="error-consent" role="alert"></span>
@@ -871,29 +873,15 @@
           <a href="#calculator">Калькулятор сметы</a>
           <a href="#process">Замер и Договор</a>
           <a href="#faq">FAQ</a>
-          <button type="button" class="footer-link-btn" data-open-modal="privacy-modal">Политика конфиденциальности</button>
+          <a href="politika.html" target="_blank" rel="noopener">Политика обработки данных</a>
+          <a href="soglasie.html" target="_blank" rel="noopener">Согласие на обработку данных</a>
           <a href="#calculator">Загрузить проект в калькулятор</a>
         </nav>
       </div>
-      <p class="footer-disclaimer">"МОНОЛИТ" — демонстрационный проект профессионального портфолио (Кейс №6, Архетип 3). Фабрика, проекты, договоры и отзывы — учебный кейс. Сайт работает в демо-режиме fail-closed: заявки не отправляются, персональные данные не сохраняются и никуда не передаются.</p>
+      <p class="footer-disclaimer">"МОНОЛИТ" — демонстрационный проект профессионального портфолио (Кейс №6, Архетип 3). Фабрика, проекты, договоры и отзывы — учебный кейс. <span data-mode="demo">Это демо-версия: заявки не отправляются и не сохраняются.</span><span class="is-hidden" data-mode="production">Это учебная версия с приёмом заявок: введённые данные сохраняются. Вводите только вымышленные.</span></p>
       <p class="footer-copyright mono">© 2026 МОНОЛИТ // АТЕЛЬЕ 0.1 ММ — демо-проект портфолио.</p>
     </div>
   </footer>
-
-  <div class="modal-backdrop is-hidden" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-modal-title" aria-hidden="true">
-    <section class="modal-dialog" role="document" tabindex="-1">
-      <button type="button" class="modal-close" data-close-modal aria-label="Закрыть">×</button>
-      <h2 id="privacy-modal-title">Политика конфиденциальности</h2>
-      <ol class="privacy-list">
-        <li><strong>Какие данные собираются:</strong> имя, телефон, комментарий по ЖК/району — только те, что вы ввели в форму.</li>
-        <li><strong>Зачем:</strong> расчет и фиксация сметы, связь по вопросу замера; данные не передаются третьим лицам и не используются для рассылок.</li>
-        <li><strong>Хранение (production):</strong> запись заявок — в защищенный файл вне публичного webroot с проверкой пути; доступ — только у сотрудников, ведущих договор.</li>
-        <li><strong>Демо-режим (актуально сейчас):</strong> сервер работает в режиме fail-closed — заявка пересчитывается, но НЕ записывается на диск и не отправляется во внешние сети; в браузере хранятся только обезличенные параметры калькулятора, имя и телефон не сохраняются.</li>
-        <li><strong>Удаление данных:</strong> письмо на <a href="mailto:demo@monolith-atelier.example">demo@monolith-atelier.example</a> — запрос выполняется в течение 3 рабочих дней.</li>
-      </ol>
-      <button type="button" class="btn btn-primary modal-action" data-close-modal>Понятно</button>
-    </section>
-  </div>
 
   <div class="modal-backdrop is-hidden" id="estimate-modal" role="dialog" aria-modal="true" aria-labelledby="estimate-modal-title" aria-hidden="true">
     <section class="modal-dialog estimate-modal-dialog" role="document" tabindex="-1">

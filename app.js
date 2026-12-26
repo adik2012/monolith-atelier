@@ -1054,6 +1054,10 @@ if (typeof document !== "undefined") {
         : `+7 (${area}) ${firstPart}-${secondPart}-${thirdPart}`;
     });
 
+    document.querySelectorAll("[data-mode]").forEach((element) => {
+      element.classList.toggle("is-hidden", element.getAttribute("data-mode") !== CONFIG.orderMode);
+    });
+
     const formDemoWarning = estimateForm.querySelector(".form-demo-warning");
 
     if (!(formDemoWarning instanceof HTMLElement)) {
