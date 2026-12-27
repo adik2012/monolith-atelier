@@ -12,7 +12,9 @@
 - `app.js` содержит калькулятор, интерактивность страницы и чистую функцию `calculateEstimate`, экспортируемую для Node.js.
 - `send.php` повторно проверяет входные данные и считает смету на сервере; по умолчанию работает в демо-режиме fail-closed.
 - `.htaccess` задаёт CSP и заголовки безопасности для Apache.
-- `structure.md` — источник утверждённого контента, тарифов, формулы, векторов и критериев проекта.
+- `soglasie.html` и `politika.html` — согласие и политика (шаблоны с заглушками).
+- `structure.md` — техническое задание: контент, тарифы, формула, векторы.
+- `MAP.md` — карта аудита: что проверено, что принято, чек-лист перед запуском.
 
 Калькулятор использует целочисленные тарифы и одну согласованную формулу в JavaScript и PHP. Скрипт `scripts/test_send.mjs` сравнивает выходы на golden-векторах, комбинаторной выборке и проверках некорректных запросов.
 
@@ -31,9 +33,14 @@ php -l send.php
 php send.php --selftest
 node --check app.js
 node scripts/test_send.mjs
+node scripts/test_storage.mjs
+node scripts/test_consent.mjs
+node scripts/test_htaccess.mjs
+node scripts/test_a11y.mjs
+node scripts/test_docs.mjs
 git diff --check
 ```
 
 Для `php send.php --selftest` ожидается `SELFTEST V-01..V-11 PASSED: 11/11 OK`. Скрипт `scripts/test_send.mjs` запускает PHP CLI через `php send.php --stdin` и проверяет четыре блока: 11 golden-векторов, 420 конфигураций, Zero-Trust-ошибки и статический аудит CSP/ассетов.
 
-**Статус верификации (FROZEN v1.0):** Все автотесты успешно пройдены и подтверждены владельцем в PowerShell (SELFTEST V-01..V-11: 11/11 OK, матрица паритета 420/420 passed, негативные тесты Zero-Trust 20/20 passed, аудит Strict CSP & Assets — OK, 12/12 критериев приемки ✅).
+**Статус:** учебный кейс, аудит описан в `MAP.md`. Эти же проверки GitHub запускает сам при каждом push. Для настоящих клиентов сначала пройдите чек-лист из `MAP.md`.

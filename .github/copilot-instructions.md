@@ -56,5 +56,5 @@
 - У обещания PDF остаётся пометка «пример услуги»: сайт PDF не создаёт.
 - Таблица заявок: `;`, метка UTF-8, русские заголовки, `fputcsv` с пустым escape. Номер спецификации не повторяется, год берётся с сервера.
 - `.htaccess` закрывает архивы, резервные копии и скрытые папки. Эти правила не убирать.
-- Проверки перед коммитом: `php send.php --selftest`, `scripts/test_send.mjs`, `test_storage.mjs`, `test_consent.mjs`, `test_htaccess.mjs`, `test_a11y.mjs`.
+- Проверки перед коммитом: `php send.php --selftest`, `scripts/test_send.mjs`, `test_storage.mjs`, `test_consent.mjs`, `test_htaccess.mjs`, `test_a11y.mjs`, `test_docs.mjs`.
 - Проверять страницы в браузере разрешено.
