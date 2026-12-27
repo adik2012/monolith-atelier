@@ -38,9 +38,20 @@ node scripts/test_consent.mjs
 node scripts/test_htaccess.mjs
 node scripts/test_a11y.mjs
 node scripts/test_docs.mjs
+node scripts/test_build.mjs
 git diff --check
 ```
 
 Для `php send.php --selftest` ожидается `SELFTEST V-01..V-11 PASSED: 11/11 OK`. Скрипт `scripts/test_send.mjs` запускает PHP CLI через `php send.php --stdin` и проверяет четыре блока: 11 golden-векторов, 420 конфигураций, Zero-Trust-ошибки и статический аудит CSP/ассетов.
 
 **Статус:** учебный кейс, аудит описан в `MAP.md`. Эти же проверки GitHub запускает сам при каждом push. Для настоящих клиентов сначала пройдите чек-лист из `MAP.md`.
+
+## Боевая сборка
+
+Из корня проекта (без `-AllowHttp` форма работает только по https):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-production.ps1 -Domain ВАШ-ДОМЕН -OutputDir "$env:USERPROFILE\Desktop\monolith-release"
+```
+
+В архиве лежит секретный ключ: после распаковки на хостинге удалите архив там и папку сборки у себя.
